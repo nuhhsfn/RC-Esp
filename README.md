@@ -1,236 +1,136 @@
-# RC-Esp | NEXUS RC
+# NEXUS RC — ESP32 Wi-Fi Remote Control
 
-**ESP32 Wi-Fi Remote Control System with Flutter Android Application**
+<p align="center">
+  <strong>RC-Esp</strong><br>
+  An ESP32-based Wi-Fi Remote Control System with a Flutter Android Application.
+</p>
 
-NEXUS RC is an ESP32-based wireless remote control system designed to control an RC vehicle using an Android smartphone.
+<p align="center">
+  <img src="assets/RC.jpe" alt="NEXUS RC" width="700">
+</p>
 
-The project integrates ESP32 firmware with a Flutter-based Android application, allowing users to control vehicle movement through a local Wi-Fi connection.
-
-NEXUS RC provides two control modes: Racing Mode and Bus Simulator Mode, offering different driving experiences through a single mobile application.
-
----
-
-## Table of Contents
-
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [System Architecture](#system-architecture)
-- [Hardware Requirements](#hardware-requirements)
-- [Pin Configuration](#pin-configuration)
-- [Communication System](#communication-system)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [ESP32 Firmware Installation](#esp32-firmware-installation)
-- [Flutter Application Installation](#flutter-application-installation)
-- [How to Use](#how-to-use)
-- [Download APK](#download-apk)
-- [Troubleshooting](#troubleshooting)
-- [Safety Information](#safety-information)
-- [Future Development](#future-development)
-- [License](#license)
+<p align="center">
+  <a href="https://github.com/nuhhsfn/RC-Esp">Repository</a> |
+  <a href="https://github.com/nuhhsfn/RC-Esp/tree/main">Source Code</a> |
+  <a href="https://github.com/nuhhsfn/RC-Esp/releases">Download APK</a>
+</p>
 
 ---
 
-## Project Overview
+## About The Project
 
-RC-Esp is a wireless remote control platform built around the ESP32 microcontroller.
+NEXUS RC is an ESP32-based Wi-Fi Remote Control System designed to control an RC vehicle using an Android smartphone.
 
-The ESP32 acts as a Wi-Fi Access Point, allowing an Android smartphone to connect directly to the vehicle without requiring an external Wi-Fi router.
+The project combines ESP32 firmware with a Flutter mobile application to provide an interactive remote-control experience.
 
-The Flutter application sends movement commands to the ESP32, while the firmware processes these commands and controls the DC motors through an L298N motor driver.
+NEXUS RC features two operating modes:
 
-### Project Information
+- **Racing Mode** — Directional control for RC vehicles.
+- **Bus Simulator Mode** — Driving controls with throttle, steering, brake, and gear selection.
 
-| Information | Details |
-|---|---|
-| Project Name | NEXUS RC |
-| Repository | RC-Esp |
-| Version | 1.0.0 |
-| Microcontroller | ESP32-WROOM-32 |
-| Motor Driver | L298N |
-| Mobile Platform | Android |
-| Mobile Framework | Flutter |
-| Programming Language | C++ / Dart |
-| Firmware Framework | Arduino |
-| Firmware Development | PlatformIO |
-| Communication | Wi-Fi, UDP, HTTP |
-
----
+The ESP32 creates its own Wi-Fi access point, allowing the mobile application to communicate directly with the controller.
 
 ## Features
 
-### 1. Racing Mode
+### Racing Mode
 
-Racing Mode provides directional control for an RC vehicle.
+- Forward and backward movement.
+- Left and right steering.
+- Diagonal movement.
+- Stop command.
+- Adjustable driving speed.
 
-Features include:
+### Bus Simulator Mode
 
-- Forward movement
-- Backward movement
-- Left steering
-- Right steering
-- Forward-left movement
-- Forward-right movement
-- Backward-left movement
-- Backward-right movement
-- Stop command
-- Speed control
+- Throttle control.
+- Steering control.
+- Brake control.
+- Multiple gear selections.
+- Reverse, neutral, and forward gears.
 
-### 2. Bus Simulator Mode
+### Wireless Communication
 
-Bus Simulator Mode provides a driving interface inspired by bus simulation games.
+- ESP32 Wi-Fi Access Point.
+- UDP-based control communication.
+- HTTP vehicle status monitoring.
+- Connection status monitoring.
+- Automatic motor failsafe.
 
-Features include:
+### Flutter Application
 
-- Throttle control
-- Steering control
-- Brake control
-- Gear selection
-- Forward and reverse movement
-- Neutral gear
-- Variable motor speed
-- Differential motor control
-
-### 3. Wi-Fi Connectivity
-
-- ESP32 operates as a Wi-Fi Access Point.
-- Direct smartphone-to-ESP32 connection.
-- UDP communication for control commands.
-- HTTP endpoint for connection status.
-- No external Wi-Fi router required for the local connection.
-
-### 4. Connection Monitoring
-
-The application communicates with the ESP32 to retrieve system status.
-
-Available status information includes:
-
-- ESP32 connection status
-- PWM readiness
-- Motor A value
-- Motor B value
-- Throttle value
-- Steering value
-- Brake value
-- Current gear
-- Current command
-
-### 5. Safety Failsafe
-
-The firmware includes a communication timeout mechanism.
-
-When control commands are no longer received within the configured timeout, the motor outputs are stopped.
-
----
-
-## System Architecture
-
-The project consists of three main components:
-
-1. Flutter Android Application
-2. ESP32 Controller
-3. L298N Motor Driver and DC Motors
-
-### System Communication
-
-```text
-+---------------------------+
-|      Android Phone        |
-|                           |
-|      NEXUS RC App         |
-|        Flutter            |
-+-------------+-------------+
-              |
-              | Wi-Fi
-              |
-              | UDP Commands
-              | HTTP Status
-              |
-+-------------v-------------+
-|          ESP32            |
-|                           |
-|      Command Processing   |
-|      PWM Motor Control    |
-|      Failsafe System       |
-+-------------+-------------+
-              |
-              | GPIO / PWM
-              |
-+-------------v-------------+
-|          L298N            |
-|       Motor Driver        |
-+-------------+-------------+
-              |
-        +-----+-----+
-        |           |
-        v           v
-     Motor A     Motor B
-```
-
----
+- Modern Android interface.
+- Racing and Bus Simulator modes.
+- Real-time controller connection status.
+- Dedicated vehicle control interface.
 
 ## Hardware Requirements
 
-| Component | Quantity |
-|---|---:|
-| ESP32 DevKit V1 | 1 |
-| L298N Motor Driver | 1 |
-| DC Motors | 2 |
-| RC Vehicle Chassis | 1 |
-| Motor Power Supply | 1 |
-| Android Smartphone | 1 |
-
-Additional wiring and mounting materials may be required.
-
----
-
-## Pin Configuration
-
-The following configuration is used by the ESP32 firmware.
-
-| L298N Pin | ESP32 GPIO |
-|---|---:|
-| ENA | GPIO 25 |
-| IN1 | GPIO 26 |
-| IN2 | GPIO 27 |
-| ENB | GPIO 18 |
-| IN3 | GPIO 32 |
-| IN4 | GPIO 33 |
-
-### Motor Connections
-
-| L298N Output | Connection |
+| Component | Description |
 |---|---|
-| OUT1 | Motor A |
-| OUT2 | Motor A |
-| OUT3 | Motor B |
-| OUT4 | Motor B |
+| Microcontroller | ESP32 DevKit V1 / ESP32-WROOM-32 |
+| Motor Driver | L298N |
+| Motors | DC Motors |
+| Controller | Android Smartphone |
+| Power Supply | Suitable external motor power source |
 
-**Important:** ESP32 GND and L298N GND must share a common ground.
+## ESP32 Pin Configuration
 
-Do not power the motors directly from the ESP32 3.3V output.
-
----
-
-## Communication System
-
-NEXUS RC uses a local Wi-Fi network created by the ESP32.
-
-### Wi-Fi Configuration
-
-| Configuration | Value |
+| ESP32 GPIO | L298N Pin |
 |---|---|
-| SSID | NEXUS-RC |
-| Password | nexus123 (default demonstration configuration) |
-| ESP32 IP Address | 192.168.4.1 |
-| UDP Port | 4210 |
-| HTTP Endpoint | /status |
+| GPIO 25 | ENA |
+| GPIO 26 | IN1 |
+| GPIO 27 | IN2 |
+| GPIO 18 | ENB |
+| GPIO 32 | IN3 |
+| GPIO 33 | IN4 |
 
-Change the default Wi-Fi password before distributing a public firmware build.
+**Important:** Connect ESP32 GND and L298N GND together. Use an appropriate external power supply for the motors.
 
-### Racing Mode Protocol
+## Communication Configuration
 
-Racing Mode uses command packets with the following format:
+| Parameter | Value |
+|---|---|
+| Wi-Fi SSID | `NEXUS-RC` |
+| Wi-Fi Password | `nexus123` |
+| ESP32 IP Address | `192.168.4.1` |
+| UDP Port | `4210` |
+| HTTP Endpoint | `/status` |
+| Failsafe Timeout | `700 ms` |
+
+The ESP32 operates as a Wi-Fi Access Point. The smartphone connects directly to this network.
+
+## System Architecture
+
+```text
+       ANDROID SMARTPHONE
+      +------------------+
+      |   NEXUS RC APP   |
+      |      Flutter     |
+      +--------+---------+
+               |
+          Wi-Fi Network
+               |
+      +--------v---------+
+      |      ESP32       |
+      |  Wi-Fi Controller|
+      |                  |
+      | UDP Control      |
+      | HTTP Status      |
+      +--------+---------+
+               |
+      +--------v---------+
+      |      L298N       |
+      |   Motor Driver   |
+      +--------+---------+
+               |
+          DC MOTORS
+```
+
+## Control Protocol
+
+### Racing Mode
+
+Control packets use the following format:
 
 ```text
 C,<COMMAND>
@@ -238,22 +138,22 @@ C,<COMMAND>
 
 Supported commands:
 
-| Command | Function |
+| Command | Action |
 |---|---|
-| F | Forward |
-| B | Backward |
-| L | Left |
-| R | Right |
-| FL | Forward Left |
-| FR | Forward Right |
-| BL | Backward Left |
-| BR | Backward Right |
-| X | Stop |
-| STOP | Stop |
+| `F` | Forward |
+| `B` | Backward |
+| `L` | Left |
+| `R` | Right |
+| `FL` | Forward Left |
+| `FR` | Forward Right |
+| `BL` | Backward Left |
+| `BR` | Backward Right |
+| `X` | Stop |
+| `STOP` | Stop |
 
-### Bus Simulator Protocol
+### Bus Simulator Mode
 
-Bus Simulator Mode uses the following packet format:
+Control packets use:
 
 ```text
 D,<THROTTLE>,<STEERING>,<BRAKE>,<GEAR>
@@ -263,14 +163,14 @@ Parameter descriptions:
 
 | Parameter | Range | Description |
 |---|---|---|
-| Throttle | 0–255 | Motor acceleration |
-| Steering | -100 to 100 | Steering direction |
-| Brake | 0–255 | Brake input |
-| Gear | -1 to 3 | Gear selection |
+| THROTTLE | 0–255 | Motor throttle |
+| STEERING | -100 to 100 | Steering direction |
+| BRAKE | 0–255 | Brake input |
+| GEAR | -1 to 3 | Gear selection |
 
 Gear configuration:
 
-| Gear | Function |
+| Gear | Description |
 |---|---|
 | -1 | Reverse |
 | 0 | Neutral |
@@ -278,38 +178,26 @@ Gear configuration:
 | 2 | Forward |
 | 3 | Forward |
 
-### HTTP Status
-
-The ESP32 provides an HTTP status endpoint:
-
-```text
-http://192.168.4.1/status
-```
-
-The endpoint provides information about the controller and motor status.
-
----
-
 ## Project Structure
 
 ```text
 RC-Esp/
 │
-├── ESP32-Firmware/
-│   ├── src/
-│   │   └── main.cpp
+├── ESP32 - frimware/
 │   ├── include/
 │   ├── lib/
+│   ├── src/
+│   │   └── main.cpp
 │   ├── test/
 │   ├── platformio.ini
 │   └── .gitignore
 │
-├── Flutter-App/
+├── flutter - app/
 │   ├── android/
 │   ├── ios/
 │   ├── lib/
+│   │   └── main.dart
 │   ├── test/
-│   ├── assets/
 │   ├── pubspec.yaml
 │   ├── pubspec.lock
 │   └── .gitignore
@@ -321,110 +209,54 @@ RC-Esp/
 └── .gitignore
 ```
 
-### Directory Description
+## Installation and Setup
 
-| Directory | Description |
-|---|---|
-| ESP32-Firmware | ESP32 firmware project |
-| ESP32-Firmware/src | Firmware source code |
-| Flutter-App | Flutter mobile application |
-| Flutter-App/lib | Dart application source code |
-| Flutter-App/android | Android platform configuration |
-| Flutter-App/assets | Application assets |
-| assets | Repository documentation assets |
+### ESP32 Firmware
 
----
-
-## Getting Started
-
-### Requirements
-
-Install the following development tools:
+Requirements:
 
 - Visual Studio Code
-- PlatformIO IDE Extension
+- PlatformIO IDE
+- ESP32 development board
+
+Steps:
+
+1. Clone this repository.
+2. Open the `ESP32 - frimware` folder in VS Code.
+3. Open PlatformIO.
+4. Connect the ESP32 board.
+5. Build and upload the firmware.
+
+### Flutter Application
+
+Requirements:
+
 - Flutter SDK
 - Dart SDK
 - Android SDK
-- Git
+- Android device
 
-### Clone Repository
+Steps:
 
-```bash
-git clone https://github.com/nuhhsfn/RC-Esp.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd RC-Esp
-```
-
----
-
-## ESP32 Firmware Installation
-
-### 1. Open Firmware Project
-
-Open the following directory in Visual Studio Code:
-
-```text
-ESP32-Firmware/
-```
-
-### 2. Configure PlatformIO
-
-Make sure PlatformIO is installed.
-
-Check that the project configuration file exists:
-
-```text
-platformio.ini
-```
-
-### 3. Build Firmware
-
-Use the PlatformIO Build command.
-
-### 4. Upload Firmware
-
-Connect the ESP32 board through USB and use the PlatformIO Upload command.
-
----
-
-## Flutter Application Installation
-
-### 1. Open Flutter Project
-
-Open:
-
-```text
-Flutter-App/
-```
-
-### 2. Install Dependencies
-
-Run:
+1. Open the `flutter - app` folder.
+2. Install dependencies:
 
 ```bash
 flutter pub get
 ```
 
-### 3. Run Application
-
-Connect an Android smartphone and execute:
+3. Connect an Android device.
+4. Run the application:
 
 ```bash
 flutter run
 ```
 
-### 4. Build Release APK
+### Build Release APK
 
-To generate a release APK:
+Run:
 
 ```bash
-flutter clean
-flutter pub get
 flutter build apk --release
 ```
 
@@ -434,134 +266,64 @@ APK output:
 build/app/outputs/flutter-apk/app-release.apk
 ```
 
----
+## Download
 
-## How to Use
+Download the latest Android APK from GitHub Releases:
 
-### Step 1: Power On
+**[Download NEXUS RC](https://github.com/nuhhsfn/RC-Esp/releases)**
 
-Power the ESP32 and motor driver using their appropriate power supplies.
+## How To Use
 
-### Step 2: Connect to Wi-Fi
-
-Open Android Wi-Fi settings.
-
-Connect to:
-
-```text
-NEXUS-RC
-```
-
-### Step 3: Open Application
-
-Launch the NEXUS RC application.
-
-### Step 4: Connect
-
-Wait for the application to establish communication with the ESP32.
-
-### Step 5: Select Control Mode
-
-Choose one of the available modes:
-
-- Racing Mode
-- Bus Simulator Mode
-
-### Step 6: Control Vehicle
-
-Use the available controls to operate the vehicle.
-
----
-
-## Download APK
-
-Prebuilt Android application packages are distributed through GitHub Releases.
-
-**Download the latest version:**
-
-https://github.com/nuhhsfn/RC-Esp/releases
-
-### Installation
-
-1. Download the APK release.
-2. Transfer it to an Android device if necessary.
-3. Open the APK file.
-4. Allow installation from that source when Android requests permission.
-5. Complete the installation.
-6. Open NEXUS RC.
-
----
+1. Power on the ESP32 controller.
+2. Enable Wi-Fi on your Android smartphone.
+3. Connect to the `NEXUS-RC` network.
+4. Open the NEXUS RC application.
+5. Select the desired control mode.
+6. Start controlling your RC vehicle.
 
 ## Troubleshooting
 
-### ESP32 Wi-Fi Not Appearing
+| Problem | Suggested Check |
+|---|---|
+| ESP32 not detected | Check the USB connection and board selection. |
+| App cannot connect | Check the Wi-Fi network and ESP32 IP address. |
+| Motors do not move | Check motor driver wiring and external motor power. |
+| Connection interrupted | Check Wi-Fi stability and controller status. |
+| Motor stops unexpectedly | Check communication and failsafe behavior. |
 
-- Check the ESP32 power supply.
-- Verify that firmware upload completed successfully.
-- Restart the ESP32.
+## Safety
 
-### Application Cannot Connect
-
-- Check that the phone is connected to the NEXUS-RC Wi-Fi network.
-- Verify the ESP32 IP address.
-- Check the UDP port configuration.
-- Check Android Wi-Fi network permissions.
-
-### Motors Do Not Move
-
-- Check the motor-driver wiring.
-- Check the motor power supply.
-- Verify the GPIO configuration.
-- Check the ESP32 and L298N common ground.
-
-### Flutter Dependencies Error
-
-Run:
-
-```bash
-flutter clean
-flutter pub get
-```
-
----
-
-## Safety Information
-
-- Check all electrical connections before powering the system.
-- Use a suitable power supply for the motors.
-- Keep ESP32 and motor-driver grounds connected.
-- Raise the vehicle wheels during initial testing.
-- Keep hands away from moving mechanical parts.
-- Verify the failsafe function before normal operation.
-- Disconnect power before changing wiring.
-
----
+- Test the system with the vehicle wheels raised during initial checks.
+- Check wiring before powering the controller.
+- Use an appropriate motor power supply.
+- Keep the vehicle away from people and obstacles.
+- The firmware includes an automatic failsafe stop when control packets are interrupted.
 
 ## Future Development
 
-Potential future improvements:
-
 - Additional driving modes.
-- Improved connection stability.
-- Customizable vehicle controls.
-- Additional vehicle telemetry.
-- Improved user interface.
-- More configuration options.
+- Improved vehicle telemetry.
+- Customizable control sensitivity.
+- Enhanced user interface.
+- Additional vehicle configurations.
 
----
+## Developer
+
+**Project:** NEXUS RC  
+**Repository:** RC-Esp  
+**Platform:** ESP32 + Flutter  
+**Firmware:** PlatformIO  
+**Mobile Application:** Flutter / Dart
+
+GitHub: https://github.com/nuhhsfn
 
 ## License
 
-This project is licensed under the MIT License.
-
-See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
-## Author & Project
-
-**Project:** RC-Esp / NEXUS RC  
-**Platform:** ESP32 and Flutter  
-**Repository:** https://github.com/nuhhsfn/RC-Esp
-
-Developed as an ESP32-based wireless RC control project.
+<p align="center">
+  <strong>NEXUS RC</strong><br>
+  Built with ESP32, Flutter, and creativity.
+</p>

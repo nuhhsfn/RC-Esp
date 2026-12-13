@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/RC.jpe" alt="NEXUS RC" width="700">
+  <img src="assets/RC.jpe" alt="JANGKREKRC" width="700">
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ The ESP32 creates its own Wi-Fi access point, allowing the mobile application to
 - Stop command.
 - Adjustable driving speed.
 
-### Bus Simulator Mode
+### Simulator Mode
 
 - Throttle control.
 - Steering control.
@@ -90,8 +90,8 @@ The ESP32 creates its own Wi-Fi access point, allowing the mobile application to
 
 | Parameter | Value |
 |---|---|
-| Wi-Fi SSID | `NEXUS-RC` |
-| Wi-Fi Password | `nexus123` |
+| Wi-Fi SSID | `jangkrek RC` |
+| Wi-Fi Password | `haha 123` |
 | ESP32 IP Address | `192.168.4.1` |
 | UDP Port | `4210` |
 | HTTP Endpoint | `/status` |
@@ -324,6 +324,6 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ---
 
 <p align="center">
-  <strong>NEXUS RC</strong><br>
+  <strong>JANGKREK RC</strong><br>
   Built with ESP32, Flutter, and creativity.
 </p>

@@ -1,0 +1,10 @@
+.pio/
+.dart_tool/
+build/
+**/build/
+**/.gradle/
+**/local.properties
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

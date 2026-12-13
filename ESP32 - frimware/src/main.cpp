@@ -8,7 +8,7 @@
 
 
 const char* WIFI_SSID = "jangkrek RC";
-const char* WIFI_PASSWORD = "";
+const char* WIFI_PASSWORD = "haha 123";
 
 IPAddress localIP(192, 168, 4, 1);
 IPAddress gateway(192, 168, 4, 1);
